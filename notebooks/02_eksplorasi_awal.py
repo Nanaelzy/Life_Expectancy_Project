@@ -47,11 +47,7 @@ print(f"INFO: Nama kolom telah dibersihkan. Contoh kolom: {df.columns[3]}")
 print("-"*65)
 
 
-# ==========================================
-# TAHAP 04: EKSPLORASI AWAL (PROFIL DATA)
-# ==========================================
-
-print("\n\n--- TAHAP 04: EKSPLORASI DATA AWAL ---")
+print("\n\n--- TAHAP EKSPLORASI DATA AWAL ---")
 
 # 1. Statistik Deskriptif Kunci (Tabel untuk Slide 04 PPT)
 print("\n## 1. STATISTIK DESKRIPTIF FITUR KUNCI")

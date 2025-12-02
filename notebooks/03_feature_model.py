@@ -38,12 +38,9 @@ def clean_column_names(df):
 df = clean_column_names(df)
 
 
-# ==========================================
-# TAHAP 05: FEATURE ENGINEERING
-# ==========================================
-print("\n" + "#"*75)
-print("## TAHAP 05: FEATURE ENGINEERING (Transformasi dan Encoding)")
-print("#"*75)
+print("\n")
+print("=== TAHAP 05: FEATURE ENGINEERING (Transformasi dan Encoding) ===")
+print(" ")
 
 # 1. Hapus Kolom Tidak Perlu (Country dan Year)
 df_engineered = df.drop(columns=['Country', 'Year'])
@@ -57,25 +54,20 @@ print("  [2/3] Transformasi Numerik: Log Transformation untuk GDP (-> log_GDP) s
 # 3. One-Hot Encoding (OHE) untuk Status
 df_engineered = pd.get_dummies(df_engineered, columns=['Status'], drop_first=True)
 print("  [3/3] Transformasi Kategorikal: One-Hot Encoding Status (Status_Developing) selesai.")
-print("-" * 75)
 
 
-# ==========================================
-# TAHAP 04 (Lanjutan): EKSPLORASI KORELASI (Output Slide 04)
-# ==========================================
-print("\n" + "="*75)
-print("## TAHAP 04 (Lanjutan): ANALISIS KORELASI & VISUALISASI")
-print("="*75)
+print("\n")
+print("=== TAHAP 04 (Lanjutan): ANALISIS KORELASI & VISUALISASI ===")
 
 # Hitung matriks korelasi pada data yang sudah di-engineer
 corr_matrix = df_engineered.corr(numeric_only=True)
 life_corr = corr_matrix['Life_expectancy'].sort_values(ascending=False)
 
-print("\n### TOP 6 FAKTOR KORELASI dengan Life Expectancy:")
-print("-------------------------------------------------------------------")
+print("\nTOP 6 FAKTOR KORELASI dengan Life Expectancy:")
+print("---------------------------------------------")
 # Menggunakan to_string() dengan format float yang lebih terkontrol
 print(life_corr.head(6).to_string(float_format="{:.6f}".format, name="Korelasi"))
-print("-------------------------------------------------------------------")
+print("--------------------------------------------")
 
 # Visualisasi 2: Heatmap Korelasi
 # PERBAIKAN: Menggunakan ukuran figure yang lebih besar dan plt.tight_layout()
@@ -112,13 +104,8 @@ plt.tight_layout()
 plt.savefig(os.path.join(RESULTS_PATH, '03_scatter_plots.png'))
 print("-> Visual 3 (03_scatter_plots.png) berhasil dibuat.") 
 
-
-# ==========================================
-# TAHAP 05 (Lanjutan): SCALING DAN TRAIN-TEST SPLIT
-# ==========================================
-print("\n" + "#"*75)
-print("## TAHAP 05 (LANJUTAN): SCALING DAN DATA SPLIT")
-print("#"*75)
+print("\n")
+print("=== TAHAP 05 (LANJUTAN): SCALING DAN DATA SPLIT ===")
 
 # Definisi X (Prediktor) dan Y (Target)
 X = df_engineered.drop('Life_expectancy', axis=1)
@@ -138,9 +125,8 @@ X_train, X_test, Y_train, Y_test = train_test_split(
 )
 print("  [2/2] Data Split: Data dibagi menjadi Train (80%) dan Test (20%).")
 
-print("\n" + "=" * 75)
-print("=== Data Siap untuk TAHAP 06 (Predictive Modeling) ===")
-print("=" * 75)
+print("\n")
+print("=== Data Siap untuk Tahap Selanjutnya ===")
 print(f"  - X Train (Pelatihan) Shape: {X_train.shape}")
 print(f"  - X Test (Pengujian) Shape : {X_test.shape}")
 print(f"  - Y Train (Target) Shape : {Y_train.shape}")
